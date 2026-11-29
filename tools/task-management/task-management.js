@@ -59,8 +59,9 @@ async function fetchPlaceholderLookup(org, repo) {
   const lookup = {};
   (json.data || []).forEach((row) => {
     if (row.key) lookup[row.key.toLowerCase()] = row.value || '';
+    alert("row.key: " + row.key + "; row.value: " + row.value);
   });
-alert("fetchPlaceholderLookup lookup['external-service-url']: " + lookup['external-service-url'] + "; lookup['external-service-task-url']: " + lookup['external-service-task-url'] + "; lookup['external-service-payload']: " + lookup['external-service-payload']);
+
   return lookup;
 }
 
