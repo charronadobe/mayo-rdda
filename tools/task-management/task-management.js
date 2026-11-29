@@ -478,7 +478,9 @@ async function invokeExternalService(token, context, onProgress = () => {}) {
     fetchPlaceholders(org, repo).catch((err) => {
       // eslint-disable-next-line no-console
       console.warn('[task-management] Placeholders fetch failed:', err);
-      return { externalServiceUrl: '', externalServicePayload: '' };
+      //AJC BEGIN - Add request external-service-task-url
+      return { externalServiceUrl: '', externalServiceTaskUrl: '', externalServicePayload: '' };
+      //AJC END - Add request external-service-task-url
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
@@ -545,7 +547,7 @@ async function invokeExternalServiceTask(token, context, task) {
     fetchPlaceholders(org, repo).catch((err) => {
       // eslint-disable-next-line no-console
       console.warn('[task-management] Placeholders fetch failed:', err);
-      return { externalServiceUrl: '', externalServicePayload: '' };
+      return { externalServiceUrl: '', externalServiceTaskUrl: '', externalServicePayload: '' };
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
@@ -766,6 +768,9 @@ class RefDemoTaskManagement extends LitElement {
     this.shadowRoot.adoptedStyleSheets = [styles];
     this.gateUser();
     this.loadServiceUrl();
+    //AJC BEGIN - Add loadServiceTaskUrl for external service task URL
+    this.loadServiceTaskUrl();
+    //AJC END - Add loadServiceTaskUrl for external service task URL
   }
 
   async gateUser() {
@@ -797,7 +802,7 @@ class RefDemoTaskManagement extends LitElement {
       this._serviceTaskUrl = '';
     }
   }
-  //AJC END - Add loadServiceUrl for external service task URL
+  //AJC END - Add loadServiceTaskUrl for external service task URL
   /* ── Service tab ── */
 
   async run() {
