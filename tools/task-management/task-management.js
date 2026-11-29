@@ -539,7 +539,7 @@ async function invokeExternalService(token, context, onProgress = () => {}) {
 //AJC BEGIN - Add request invokeExternalServiceTask
 async function invokeExternalServiceTask(token, context, task) {
   const { org, repo, path } = resolveOrgRepo(context);
-
+  alert("01");
   const [profile, config, pageTitle] = await Promise.all([
     fetchUserProfile(token),
     fetchPlaceholders(org, repo).catch((err) => {
@@ -549,7 +549,7 @@ async function invokeExternalServiceTask(token, context, task) {
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
-
+  alert("02");
   const resolvedUrl = config.externalServiceTaskUrl;
   if (!resolvedUrl) {
     throw new Error(
