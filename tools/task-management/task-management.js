@@ -71,6 +71,7 @@ async function fetchPlaceholders(org, repo) {
     rawPayload = rawPayload.slice(1, -1);
   }
   //AJC BEGIN - Add request external-service-task-url
+  alert("lookup['external-service-url']: " + lookup['external-service-url'] + "; lookup['external-service-task-url']: " + lookup['external-service-task-url'] + "; rawPayload: " + rawPayload);
   return {
     externalServiceUrl: lookup['external-service-url'] || '',
     externalServiceTaskUrl: lookup['external-service-task-url'] || '',
@@ -551,7 +552,7 @@ async function invokeExternalServiceTask(token, context, task) {
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
-  alert("02");
+  alert("config.externalServiceTaskUrl: " + config.externalServiceTaskUrl);
   const resolvedUrl = config.externalServiceTaskUrl;
   if (!resolvedUrl) {
     throw new Error(
