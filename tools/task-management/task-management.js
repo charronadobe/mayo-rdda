@@ -60,6 +60,7 @@ async function fetchPlaceholderLookup(org, repo) {
   (json.data || []).forEach((row) => {
     if (row.key) lookup[row.key.toLowerCase()] = row.value || '';
   });
+alert("lookup['external-service-url']: " + lookup['external-service-url'] + "; lookup['external-service-task-url']: " + lookup['external-service-task-url'] + "; lookup['external-service-payload']: " + lookup['external-service-payload']);
   return lookup;
 }
 
