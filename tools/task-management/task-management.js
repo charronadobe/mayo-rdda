@@ -70,11 +70,13 @@ async function fetchPlaceholders(org, repo) {
   if (rawPayload.startsWith("'") && rawPayload.endsWith("'")) {
     rawPayload = rawPayload.slice(1, -1);
   }
-
+  //AJC BEGIN - Add request external-service-task-url
   return {
     externalServiceUrl: lookup['external-service-url'] || '',
+    externalServiceTaskUrl: lookup['external-service-task-url'] || '',
     externalServicePayload: rawPayload,
   };
+  //AJC END - Add request external-service-task-url
 }
 
 // Static Workfront API paths, appended to the configured instance URL.
@@ -547,7 +549,15 @@ async function invokeExternalServiceTask(token, context, task) {
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
-  alert("invokeExternalServiceTask called with task: " + JSON.stringify(task));
+
+  const resolvedUrl = config.externalServiceTaskUrl;
+  if (!resolvedUrl) {
+    throw new Error(
+      'External service URL is not configured. Add an "external-service-task-url" entry to /config/placeholders.json.',
+    );
+  }
+
+  alert("resolvedUrl: " + resolvedUrl + "; task: " + JSON.stringify(task));
   return true;
 }
 //AJC END - Add request invokeExternalServiceTask
@@ -624,6 +634,7 @@ class RefDemoTaskManagement extends LitElement {
     _message: { state: true },
     _loadingMessage: { state: true },
     _serviceUrl: { state: true },
+    _serviceTaskUrl: { state: true }, 
     // Tasks tab
     _tasksState: { state: true }, // 'idle' | 'loading' | 'loaded' | 'error'
     _tasks: { state: true },
@@ -776,7 +787,17 @@ class RefDemoTaskManagement extends LitElement {
       this._serviceUrl = '';
     }
   }
-
+  //AJC BEGIN - Add loadServiceTaskUrl for external service task URL
+  async loadServiceTaskUrl() {
+    try {
+      const { org, repo } = resolveOrgRepo(this.context);
+      const cfg = await fetchPlaceholders(org, repo);
+      this._serviceTaskUrl = cfg.externalServiceTaskUrl;
+    } catch (e) {
+      this._serviceTaskUrl = '';
+    }
+  }
+  //AJC END - Add loadServiceUrl for external service task URL
   /* ── Service tab ── */
 
   async run() {
