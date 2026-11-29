@@ -889,6 +889,7 @@ class RefDemoTaskManagement extends LitElement {
           this._isSuccess = true;
           this._message = 'Done. Review request created.';
         } catch (err) {
+          alert("error: " + err.message);
           // eslint-disable-next-line no-console
           console.error('[task-management] Error:', err);
           this._isSuccess = false;
