@@ -468,8 +468,6 @@ async function invokeExternalService(token, context, onProgress = () => {}) {
 
   const { org, repo, path } = resolveOrgRepo(context);
   // eslint-disable-next-line no-console
-  //*** */
-  alert("Resolved org: " + org + "Resolved repo: " + repo + "Resolved path: " + path);
   console.log('[task-management] Resolved →', { org, repo, path });
 
   onProgress('Collecting user details…');
@@ -536,6 +534,23 @@ async function invokeExternalService(token, context, onProgress = () => {}) {
   onProgress('Nearly completed…');
   return result;
 }
+//AJC BEGIN - Add request invokeExternalServiceTask
+async function invokeExternalServiceTask(token, context, task) {
+  const { org, repo, path } = resolveOrgRepo(context);
+
+  const [profile, config, pageTitle] = await Promise.all([
+    fetchUserProfile(token),
+    fetchPlaceholders(org, repo).catch((err) => {
+      // eslint-disable-next-line no-console
+      console.warn('[task-management] Placeholders fetch failed:', err);
+      return { externalServiceUrl: '', externalServicePayload: '' };
+    }),
+    fetchPageTitle(org, repo, path, token),
+  ]);
+  alert("invokeExternalServiceTask called with task: " + JSON.stringify(task));
+  return true;
+}
+//AJC END - Add request invokeExternalServiceTask
 
 // Every task always shows the same set of action buttons; each one is disabled
 // when the transition is not valid from the task's current status (e.g. a task
@@ -844,8 +859,22 @@ class RefDemoTaskManagement extends LitElement {
         alert(
           "Request Approval action triggered. This is where you would call the webhook to create a new task."
         );
-        this.run(); //replace this line; it's only to test if the existing review service will work
+        try {
+          await invokeExternalServiceTask(
+            this.token,
+            this.context,
+            task,
+          );
+          this._isSuccess = true;
+          this._message = 'Done. Review request created.';
+        } catch (err) {
+          // eslint-disable-next-line no-console
+          console.error('[task-management] Error:', err);
+          this._isSuccess = false;
+          this._message = err.message || 'Review request failed. Please try again.';
+        }
       } else {
+      // AJC END - Add if block for REQ (Request Approval) action
         await updateWorkfrontTask(cfg.actionUrl, task, action, this.token);
         // "Work On It" (acceptWork) only accepts the work; follow it with a status
         // write to move the task to In Progress so it shows just the Complete action.
@@ -853,7 +882,6 @@ class RefDemoTaskManagement extends LitElement {
           await updateWorkfrontTask(cfg.actionUrl, task, { key: 'INP' }, this.token);
         }
       }
-      // AJC END - Add if block for REQ (Request Approval) action
       await this.loadTasks(); // refresh after a successful transition
     } catch (err) {
       // eslint-disable-next-line no-console
