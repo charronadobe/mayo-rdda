@@ -59,7 +59,6 @@ async function fetchPlaceholderLookup(org, repo) {
   const lookup = {};
   (json.data || []).forEach((row) => {
     if (row.key) lookup[row.key.toLowerCase()] = row.value || '';
-    alert("row.key: " + row.key + "; row.value: " + row.value);
   });
 
   return lookup;
@@ -73,7 +72,6 @@ async function fetchPlaceholders(org, repo) {
     rawPayload = rawPayload.slice(1, -1);
   }
   //AJC BEGIN - Add request external-service-task-url
-  alert("lookup['external-service-url']: " + lookup['external-service-url'] + "; lookup['external-service-task-url']: " + lookup['external-service-task-url'] + "; rawPayload: " + rawPayload);
   return {
     externalServiceUrl: lookup['external-service-url'] || '',
     externalServiceTaskUrl: lookup['external-service-task-url'] || '',
@@ -544,7 +542,7 @@ async function invokeExternalService(token, context, onProgress = () => {}) {
 //AJC BEGIN - Add request invokeExternalServiceTask
 async function invokeExternalServiceTask(token, context, task) {
   const { org, repo, path } = resolveOrgRepo(context);
-  alert("01");
+
   const [profile, config, pageTitle] = await Promise.all([
     fetchUserProfile(token),
     fetchPlaceholders(org, repo).catch((err) => {
@@ -554,7 +552,7 @@ async function invokeExternalServiceTask(token, context, task) {
     }),
     fetchPageTitle(org, repo, path, token),
   ]);
-  alert("config.externalServiceTaskUrl: " + config.externalServiceTaskUrl);
+
   const resolvedUrl = config.externalServiceTaskUrl;
   if (!resolvedUrl) {
     throw new Error(
@@ -897,7 +895,6 @@ class RefDemoTaskManagement extends LitElement {
           this._isSuccess = true;
           this._message = 'Done. Review request created.';
         } catch (err) {
-          alert("error: " + err.message);
           // eslint-disable-next-line no-console
           console.error('[task-management] Error:', err);
           this._isSuccess = false;
