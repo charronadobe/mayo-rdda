@@ -575,6 +575,8 @@ async function invokeExternalServiceTask(token, context, task) {
     org,
     repo,
     path,
+    taskId,
+    projectId,
     'user-name': profile.userName,
     'user-email': profile.userEmail,
   };
