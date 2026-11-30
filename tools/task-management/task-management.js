@@ -569,7 +569,7 @@ async function invokeExternalServiceTask(token, context, task) {
   if (!projectId) {
     throw new Error('projectId is missing. Cannot invoke external service for a task without a projectId.');
   }
-alert("01");
+
   // AJC Start test
   let resolvedPayload = {
     org,
@@ -580,10 +580,11 @@ alert("01");
     'user-name': profile.userName,
     'user-email': profile.userEmail,
   };
-alert("02");
+
   resolvedPayload.aemPageUrl = buildAemPageUrl(org, repo, path);
-alert("03");
+alert("aemPageUrl: " + resolvedPayload.aemPageUrl);
   resolvedPayload['page-title'] = pageTitle;
+alert("page-title: " + resolvedPayload['page-title']);
 alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
   console.log('[task-management] Calling service →', resolvedUrl);
 
