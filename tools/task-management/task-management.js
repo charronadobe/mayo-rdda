@@ -559,17 +559,19 @@ async function invokeExternalServiceTask(token, context, task) {
       'External service URL is not configured. Add an "external-service-task-url" entry to /config/placeholders.json.',
     );
   }
-
+alert("01");
   const taskId = task.id || task.ID;
   if (!taskId) {
+alert("01 error");
     throw new Error('taskId is missing. Cannot invoke external service for a task without a taskId.');
   }
-
+alert("02");
   const projectId = task.projectId || task.projectID;
   if (!projectId) {
+alert("02 error");
     throw new Error('projectId is missing. Cannot invoke external service for a task without a projectId.');
   }
-
+alert("03");
   // AJC Start test
   resolvedPayload = {
     org,
@@ -580,8 +582,9 @@ async function invokeExternalServiceTask(token, context, task) {
     'user-name': profile.userName,
     'user-email': profile.userEmail,
   };
-
+alert("04");
   resolvedPayload.aemPageUrl = buildAemPageUrl(org, repo, path);
+alert("05");
   resolvedPayload['page-title'] = pageTitle;
 alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
   console.log('[task-management] Calling service →', resolvedUrl);
