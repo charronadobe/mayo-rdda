@@ -922,7 +922,7 @@ class RefDemoTaskManagement extends LitElement {
       // AJC BEGIN - Add if block for REQ (Request Approval) action
       if (action.key === "REQ") {
         // ***Here is where to call the webhook to create a new task
-\       try {
+       try {
           await invokeExternalServiceTask(
             this.token,
             this.context,
