@@ -582,12 +582,10 @@ async function invokeExternalServiceTask(token, context, task) {
   };
 
   resolvedPayload.aemPageUrl = buildAemPageUrl(org, repo, path);
-alert("aemPageUrl: " + resolvedPayload.aemPageUrl);
   resolvedPayload['page-title'] = pageTitle;
-alert("page-title: " + resolvedPayload['page-title']);
 alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
   console.log('[task-management] Calling service →', resolvedUrl);
-
+alert("ready to fetch()");
   // const resp = await fetch(resolvedUrl, {
   //   method: 'POST',
   //   headers: {
