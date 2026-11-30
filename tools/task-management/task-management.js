@@ -35,7 +35,7 @@ const ACTION_ICONS = {
   play: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"></path></svg>`,
   check: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>`,
   close: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>`,
-  request: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H12V2L22 12L12 22V18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="M9 12.5l2.5 2.5 4.5-5.5" stroke-width="2.5"></path></svg>`,
+  review: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H12V2L22 12L12 22V18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="M9 12.5l2.5 2.5 4.5-5.5" stroke-width="2.5"></path></svg>`,
   external: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>`,
   clock: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>`,
   refresh: () => html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v5h-5"></path></svg>`,
@@ -239,7 +239,7 @@ const STATUS_LABELS = {
   INP: 'In Progress',
   CPL: 'Complete',
   REJ: 'Rejected',
-  REQ: 'Request Approval',
+  REV: 'Review',
 };
 // AJC END - Add request STATUS_LABEL
 function getStatusLabel(status) {
@@ -253,7 +253,7 @@ function getStatusSortRank(status) {
   if (s === 'INP') return 1;
   if (s === 'CPL') return 3;
   if (s === 'REJ') return 4;
-  if (s === 'REQ') return 5;
+  if (s === 'REV') return 5;
   return 2;
 }
 // AJC END - Add request sort rank
@@ -608,7 +608,7 @@ alert("fetch() done");
 // when the transition is not valid from the task's current status (e.g. a task
 // already in progress shows Start disabled, a completed task shows Complete
 // disabled). Keeps the button layout stable across statuses.
-// AJC BEGIN - Add REQ (Request Approval) action
+// AJC BEGIN - Add REV (Review) action
 const TASK_ACTIONS = [
   // wfAction = Workfront work-action verb (from the native "Work On It" call).
   // Start is confirmed (acceptWork); Complete/Reject verbs are TBD — capture the
@@ -621,21 +621,21 @@ const TASK_ACTIONS = [
     key: 'REJ', label: 'Reject', icon: 'close', variant: 'secondary',
   },
   {
-    key: "REQ",
-    label: "Request Approval",
-    icon: "request",
+    key: "REV",
+    label: "Review",
+    icon: "review",
   },
 ];
-// AJC END - Add REQ (Request Approval) action
+// AJC END - Add REV (Review) action
 // Statuses from which each action is still available. Anything else → disabled.
-// AJC BEGIN - Add ACTION_ENABLED_FROM for REQ (Request Approval) status
+// AJC BEGIN - Add ACTION_ENABLED_FROM for REV (Review) status
 const ACTION_ENABLED_FROM = {
   INP: ['NEW'], // can only Start a NEW task
   CPL: ['NEW', 'INP'], // can Complete while new or in progress
   REJ: ['NEW', 'INP'], // can Reject while new or in progress
-  REQ: ['INP'], // can Request Approval while in progress
+  REV: ['INP'], // can Review while in progress
   };
-// AJC END - Add ACTION_ENABLED_FROM for REQ (Request Approval) status
+// AJC END - Add ACTION_ENABLED_FROM for REV (Review) status
 function isActionDisabled(status, actionKey) {
   const from = ACTION_ENABLED_FROM[actionKey] || [];
   return !from.includes((status || '').toUpperCase());
@@ -919,8 +919,8 @@ class RefDemoTaskManagement extends LitElement {
       if (!cfg.actionUrl) {
         throw new Error('Workfront instance URL is not configured. Add a "workfront-instance-url" entry to /config/placeholders.json.');
       }
-      // AJC BEGIN - Add if block for REQ (Request Approval) action
-      if (action.key === "REQ") {
+      // AJC BEGIN - Add if block for REV (Review) action
+      if (action.key === "REV") {
         // ***Here is where to call the webhook to create a new task
        try {
           await invokeExternalServiceTask(
@@ -937,7 +937,7 @@ class RefDemoTaskManagement extends LitElement {
           this._message = err.message || 'Review request failed. Please try again.';
         }
       } else {
-      // AJC END - Add if block for REQ (Request Approval) action
+      // AJC END - Add if block for REV (Review) action
         await updateWorkfrontTask(cfg.actionUrl, task, action, this.token);
         // "Work On It" (acceptWork) only accepts the work; follow it with a status
         // write to move the task to In Progress so it shows just the Complete action.
