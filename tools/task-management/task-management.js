@@ -559,8 +559,13 @@ async function invokeExternalServiceTask(token, context, task) {
       'External service URL is not configured. Add an "external-service-task-url" entry to /config/placeholders.json.',
     );
   }
+  alert("taskId: " + task.id + "; taskID: " + task.ID);
+  alert("projectId: " + task.projectId + "; projectID: " + task.projectID);
+  const taskId = task.id || task.ID;
+  if (!taskId) {
+    throw new Error('Task ID is missing. Cannot invoke external service for a task without an ID.');
+  }
 
-  alert("resolvedUrl: " + resolvedUrl + "; task: " + JSON.stringify(task));
   return true;
 }
 //AJC END - Add request invokeExternalServiceTask
