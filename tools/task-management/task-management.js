@@ -570,7 +570,6 @@ async function invokeExternalServiceTask(token, context, task) {
     throw new Error('projectId is missing. Cannot invoke external service for a task without a projectId.');
   }
 
-  // AJC Start test
   let resolvedPayload = {
     org,
     repo,
@@ -585,7 +584,7 @@ async function invokeExternalServiceTask(token, context, task) {
   resolvedPayload['page-title'] = pageTitle;
 //alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
   console.log('[task-management] Calling service →', resolvedUrl);
-alert("ready to fetch()");
+alert("ready to fetch()" + task.status);
   const resp = await fetch(resolvedUrl, {
     method: 'POST',
     headers: {
