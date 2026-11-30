@@ -559,12 +559,45 @@ async function invokeExternalServiceTask(token, context, task) {
       'External service URL is not configured. Add an "external-service-task-url" entry to /config/placeholders.json.',
     );
   }
-  alert("taskId: " + task.id + "; taskID: " + task.ID);
-  alert("projectId: " + task.projectId + "; projectID: " + task.projectID);
+
   const taskId = task.id || task.ID;
   if (!taskId) {
-    throw new Error('Task ID is missing. Cannot invoke external service for a task without an ID.');
+    throw new Error('taskId is missing. Cannot invoke external service for a task without a taskId.');
   }
+
+  const projectId = task.projectId || task.projectID;
+  if (!projectId) {
+    throw new Error('projectId is missing. Cannot invoke external service for a task without a projectId.');
+  }
+
+  // AJC Start test
+  resolvedPayload = {
+    org,
+    repo,
+    path,
+    'user-name': profile.userName,
+    'user-email': profile.userEmail,
+  };
+
+  resolvedPayload.aemPageUrl = buildAemPageUrl(org, repo, path);
+  resolvedPayload['page-title'] = pageTitle;
+alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
+  console.log('[task-management] Calling service →', resolvedUrl);
+
+  // const resp = await fetch(resolvedUrl, {
+  //   method: 'POST',
+  //   headers: {
+  //     'Content-Type': 'text/plain',
+  //   },
+  //   body: JSON.stringify(resolvedPayload),
+  // });
+
+  // if (!resp.ok) {
+  //   const errorBody = await resp.text();
+  //   throw new Error(`External service error: ${resp.status} – ${errorBody}`);
+  // }
+
+  // AJC End test
 
   return true;
 }
