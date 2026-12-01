@@ -909,7 +909,10 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async runTaskAction(task, action) {
-    if (this._commentPosting) return;
+    if (this._commentPosting) {
+      alert("_commentPosting");
+      return;
+    }
     this._busyTaskId = task.id;
     this._tasksError = undefined;
     try {
@@ -971,6 +974,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   toggleComments(task) {
+    alert("toggleComments");
     if (this._commentPosting) return;
     if (this._commentsTaskId === task.id) {
       this._commentsTaskId = undefined;
