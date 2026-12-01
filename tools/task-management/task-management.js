@@ -582,9 +582,10 @@ async function invokeExternalServiceTask(token, context, task) {
 
   resolvedPayload.aemPageUrl = buildAemPageUrl(org, repo, path);
   resolvedPayload['page-title'] = pageTitle;
+  resolvedPayload['status'] = STATUS_LABELS.REV;
 //alert("resolvedPayload: " + JSON.stringify(resolvedPayload));
   console.log('[task-management] Calling service →', resolvedUrl);
-alert("ready to fetch()" + task.status);
+alert("ready to fetch() with new status" + resolvedPayload.status);
   const resp = await fetch(resolvedUrl, {
     method: 'POST',
     headers: {
@@ -608,7 +609,6 @@ alert("fetch() done");
 // when the transition is not valid from the task's current status (e.g. a task
 // already in progress shows Start disabled, a completed task shows Complete
 // disabled). Keeps the button layout stable across statuses.
-// AJC BEGIN - Add REV (Review) action
 const TASK_ACTIONS = [
   // wfAction = Workfront work-action verb (from the native "Work On It" call).
   // Start is confirmed (acceptWork); Complete/Reject verbs are TBD — capture the
@@ -620,13 +620,12 @@ const TASK_ACTIONS = [
   {
     key: 'REJ', label: 'Reject', icon: 'close', variant: 'secondary',
   },
+  // AJC BEGIN - Add REV (Review) action
   {
-    key: "REV",
-    label: "Review",
-    icon: "review",
+    key: "REV", label: "Review", icon: "review",
   },
+  // AJC END - Add REV (Review) action
 ];
-// AJC END - Add REV (Review) action
 // Statuses from which each action is still available. Anything else → disabled.
 // AJC BEGIN - Add ACTION_ENABLED_FROM for REV (Review) status
 const ACTION_ENABLED_FROM = {
