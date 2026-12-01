@@ -1177,7 +1177,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTask(task) {
-    alert('renderTask');
     const busy = this._busyTaskId === task.id;
     const project = task.project?.name;
     const taskUrl = task.taskUiUrl || task.URL;
@@ -1234,7 +1233,6 @@ class RefDemoTaskManagement extends LitElement {
           </div>
           ${due ? html`<span class="task-due ${overdue ? 'overdue' : ''}">${overdue ? ACTION_ICONS.clock() : nothing}${due}</span>` : nothing}
         </div>
-        ${alert('commentsOpen')};
         ${commentsOpen ? this.renderComments(task) : nothing}
       </li>`;
   }
@@ -1383,6 +1381,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTasks() {
+    alert('renderTasks called');
     switch (this._tasksState) {
       case 'loading':
         return html`
@@ -1408,6 +1407,7 @@ class RefDemoTaskManagement extends LitElement {
           return html`<div class="task-management-panel"><p class="task-management-message">No tasks assigned to you.</p></div>`;
         }
         const tasks = this.filteredTasks;
+        alert(tasks.length + ' tasks found');
         const stats = this.taskStats;
         return html`
           <div class="tasks-view">
