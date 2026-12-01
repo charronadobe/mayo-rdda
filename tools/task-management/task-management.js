@@ -1177,7 +1177,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTask(task) {
-    alert('renderTask', task);
+    alert('renderTask');
     const busy = this._busyTaskId === task.id;
     const project = task.project?.name;
     const taskUrl = task.taskUiUrl || task.URL;
