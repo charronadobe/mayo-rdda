@@ -990,6 +990,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async loadWorkfrontUsers() {
+    alert("loadWorkfrontUsers");
     if (this._usersState === 'loading' || this._usersState === 'loaded') return;
     this._usersState = 'loading';
     this._usersError = '';
