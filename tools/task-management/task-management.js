@@ -1233,6 +1233,7 @@ class RefDemoTaskManagement extends LitElement {
           </div>
           ${due ? html`<span class="task-due ${overdue ? 'overdue' : ''}">${overdue ? ACTION_ICONS.clock() : nothing}${due}</span>` : nothing}
         </div>
+        alert('commentsOpen: ' + commentsOpen);
         ${commentsOpen ? this.renderComments(task) : nothing}
       </li>`;
   }
