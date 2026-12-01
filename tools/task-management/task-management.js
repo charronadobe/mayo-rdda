@@ -987,17 +987,16 @@ class RefDemoTaskManagement extends LitElement {
     this._tagSearch = '';
     this.loadComments(task.id);
     this.loadWorkfrontUsers();
+    alert("workfrontUsers: " + JSON.stringify(this._workfrontUsers));
   }
 
   async loadWorkfrontUsers() {
-    alert("loadWorkfrontUsers");
     if (this._usersState === 'loading' || this._usersState === 'loaded') return;
     this._usersState = 'loading';
     this._usersError = '';
     try {
       const instance = await this.getWorkfrontInstance();
       this._workfrontUsers = await fetchWorkfrontUsers(instance, this.token);
-      alert("loadWorkfrontUsers: " + JSON.stringify(this._workfrontUsers));
       this._usersState = 'loaded';
     } catch (err) {
       // eslint-disable-next-line no-console
