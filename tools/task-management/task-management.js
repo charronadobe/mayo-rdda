@@ -971,7 +971,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   toggleComments(task) {
-    alert("toggleComments" + JSON.stringify(this._workfrontUsers));
+    alert("toggleComments firing, _workfrontUsers is " + JSON.stringify(this._workfrontUsers));
     if (this._commentPosting) return;
     if (this._commentsTaskId === task.id) {
       this._commentsTaskId = undefined;
@@ -987,7 +987,7 @@ class RefDemoTaskManagement extends LitElement {
     this._tagSearch = '';
     this.loadComments(task.id);
     this.loadWorkfrontUsers();
-    alert("workfrontUsers: " + JSON.stringify(this._workfrontUsers));
+    alert("toggleComments, after calling loadWorkfrontUsers : " + JSON.stringify(this._workfrontUsers));
   }
 
   async loadWorkfrontUsers() {
@@ -997,6 +997,7 @@ class RefDemoTaskManagement extends LitElement {
     try {
       const instance = await this.getWorkfrontInstance();
       this._workfrontUsers = await fetchWorkfrontUsers(instance, this.token);
+      alert("loadWorkfrontUsers after calling fetchWorkfrontUsers: " + JSON.stringify(this._workfrontUsers));
       this._usersState = 'loaded';
     } catch (err) {
       // eslint-disable-next-line no-console
