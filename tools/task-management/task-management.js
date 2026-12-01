@@ -909,10 +909,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async runTaskAction(task, action) {
-    if (this._commentPosting) {
-      alert("_commentPosting");
-      return;
-    }
+    if (this._commentPosting) return;
     this._busyTaskId = task.id;
     this._tasksError = undefined;
     try {
@@ -999,6 +996,7 @@ class RefDemoTaskManagement extends LitElement {
     try {
       const instance = await this.getWorkfrontInstance();
       this._workfrontUsers = await fetchWorkfrontUsers(instance, this.token);
+      alert("loadWorkfrontUsers: " + JSON.stringify(this._workfrontUsers));
       this._usersState = 'loaded';
     } catch (err) {
       // eslint-disable-next-line no-console
