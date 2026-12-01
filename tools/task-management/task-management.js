@@ -971,7 +971,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   toggleComments(task) {
-    alert("toggleComments");
+    alert("toggleComments" + JSON.stringify(this._workfrontUsers));
     if (this._commentPosting) return;
     if (this._commentsTaskId === task.id) {
       this._commentsTaskId = undefined;
