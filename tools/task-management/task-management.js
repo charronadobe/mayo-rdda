@@ -1405,8 +1405,10 @@ class RefDemoTaskManagement extends LitElement {
       case 'loaded': {
         alert('renderTasks loaded');
         if (!this._tasks.length) {
+          alert('renderTasks no tasks');
           return html`<div class="task-management-panel"><p class="task-management-message">No tasks assigned to you.</p></div>`;
         }
+        alert('tasks assigned');
         const tasks = this.filteredTasks;
         const stats = this.taskStats;
         return html`
