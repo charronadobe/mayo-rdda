@@ -909,6 +909,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async runTaskAction(task, action) {
+    alert("runTaskAction firing, _workfrontUsers is " + JSON.stringify(this._workfrontUsers));
     if (this._commentPosting) return;
     this._busyTaskId = task.id;
     this._tasksError = undefined;
