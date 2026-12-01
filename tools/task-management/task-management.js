@@ -630,8 +630,8 @@ const TASK_ACTIONS = [
 // AJC BEGIN - Add ACTION_ENABLED_FROM for REV (Review) status
 const ACTION_ENABLED_FROM = {
   INP: ['NEW'], // can only Start a NEW task
-  CPL: ['NEW', 'INP'], // can Complete while new or in progress
-  REJ: ['NEW', 'INP'], // can Reject while new or in progress
+  CPL: ['INP'], // can Complete while new or in progress
+  REJ: ['INP'], // can Reject while new or in progress
   REV: ['INP'], // can Review while in progress
   };
 // AJC END - Add ACTION_ENABLED_FROM for REV (Review) status
