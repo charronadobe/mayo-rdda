@@ -909,7 +909,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async runTaskAction(task, action) {
-    alert("runTaskAction firing, _workfrontUsers is " + JSON.stringify(this._workfrontUsers));
     if (this._commentPosting) return;
     this._busyTaskId = task.id;
     this._tasksError = undefined;
@@ -972,7 +971,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   toggleComments(task) {
-    alert("toggleComments firing, _workfrontUsers is " + JSON.stringify(this._workfrontUsers));
     if (this._commentPosting) return;
     if (this._commentsTaskId === task.id) {
       this._commentsTaskId = undefined;
@@ -988,7 +986,6 @@ class RefDemoTaskManagement extends LitElement {
     this._tagSearch = '';
     this.loadComments(task.id);
     this.loadWorkfrontUsers();
-    alert("toggleComments, after calling loadWorkfrontUsers : " + JSON.stringify(this._workfrontUsers));
   }
 
   async loadWorkfrontUsers() {
@@ -998,7 +995,6 @@ class RefDemoTaskManagement extends LitElement {
     try {
       const instance = await this.getWorkfrontInstance();
       this._workfrontUsers = await fetchWorkfrontUsers(instance, this.token);
-      alert("loadWorkfrontUsers after calling fetchWorkfrontUsers: " + JSON.stringify(this._workfrontUsers));
       this._usersState = 'loaded';
     } catch (err) {
       // eslint-disable-next-line no-console
@@ -1307,6 +1303,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderComments(task) {
+    alert('renderComments called');
     const thread = this._comments[task.id] || { state: 'loading', items: [] };
     const draft = this._commentDraft || '';
     const canPost = !!draft.trim() && draft.trim().length <= COMMENT_MAX_LENGTH
