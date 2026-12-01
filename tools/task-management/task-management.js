@@ -1403,6 +1403,7 @@ class RefDemoTaskManagement extends LitElement {
             </div>
           </div>`;
       case 'loaded': {
+        alert('renderTasks loaded');
         if (!this._tasks.length) {
           return html`<div class="task-management-panel"><p class="task-management-message">No tasks assigned to you.</p></div>`;
         }
@@ -1424,7 +1425,6 @@ class RefDemoTaskManagement extends LitElement {
               placeholder="Search tasks…"
               .value=${this._taskQuery}
               @input=${(e) => { this._taskQuery = e.target.value; }} />
-              ${alert('tasks')}
             ${tasks.length
     ? html`<ul class="task-list">${tasks.map((t) => this.renderTask(t))}</ul>`
     : html`<p class="task-management-message">No tasks match “${this._taskQuery}”.</p>`}
