@@ -215,15 +215,13 @@
 }
 
 .task-name {
-  margin: 0;
+  margin: 0px 30px 0px 0px;
   font-size: 13px;
   font-weight: 700;
   color: var(--spectrum-global-color-gray-900, #323232);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  flex: 0 1 50%; /* allow shrinking but not growing beyond 50% */
-  max-width: 50%; /* ensure it doesn't exceed 50% of the container */
   min-width: 0;
 }
 
