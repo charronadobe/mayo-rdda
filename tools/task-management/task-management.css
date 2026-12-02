@@ -222,6 +222,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 0 1 50%; /* allow shrinking but not growing beyond 50% */
   max-width: 50%; /* ensure it doesn't exceed 50% of the container */
   min-width: 0;
 }
