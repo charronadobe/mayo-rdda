@@ -1197,7 +1197,8 @@ class RefDemoTaskManagement extends LitElement {
         <div class="task-head">
           ${taskUrl
     ? html`<a class="task-name-link" href=${taskUrl} target="_blank" rel="noopener noreferrer" title=${task.name}><span class="task-name">${task.name}</span></a>`
-    : html`<p class="task-name" title=${task.name}>${task.name}</p>`}
+      : html`<p class="task-name" title=${task.name}>${task.name}</p>`}
+              ${projectContent}
         </div>
           <div class="task-actions">
             ${busy
