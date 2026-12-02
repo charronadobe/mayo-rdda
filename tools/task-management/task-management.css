@@ -215,7 +215,8 @@
 }
 
 .task-name {
-  margin: 0px 170px 0px 0px;
+  margin: 0px;
+  width: 50%;
   font-size: 13px;
   font-weight: 700;
   color: var(--spectrum-global-color-gray-900, #323232);
