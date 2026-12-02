@@ -1231,8 +1231,13 @@ class RefDemoTaskManagement extends LitElement {
               <div class="progress-fill ${pct >= 100 ? 'complete' : ''}" style="width:${pct}%"></div>
             </div>
             <span class="progress-label">${taskProgressLabel(task)}</span>
+          <!-- AJC BEGIN - Add Assign User (from renderComments) -->
           </div>
-          ${due ? html`<span class="task-due ${overdue ? 'overdue' : ''}">${overdue ? ACTION_ICONS.clock() : nothing}${due}</span>` : nothing}
+            ${due ? html`<span class="task-due ${overdue ? 'overdue' : ''}">${overdue ? ACTION_ICONS.clock() : nothing}${due}</span>` : nothing}
+                    <div class="comment-user-fields">
+            ${this.renderUserPicker(task, 'assign', 'task')}
+          </div>
+          <!-- AJC END - Add Assign User (from renderComments) -->
         </div>
         ${commentsOpen ? this.renderComments(task) : nothing}
       </li>`;
