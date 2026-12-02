@@ -1242,7 +1242,6 @@ class RefDemoTaskManagement extends LitElement {
     const label = `${user.name || user.ID}${user.emailAddr ? ` (${user.emailAddr})` : ''}`;
     const duplicate = this._workfrontUsers.some((item) => item.ID !== user.ID
       && item.name === user.name && item.emailAddr === user.emailAddr);
-    alert("userPickerLabel label: " + label + " duplicate: " + duplicate);
     return duplicate ? `${label} [${user.ID}]` : label;
   }
 
@@ -1268,11 +1267,9 @@ class RefDemoTaskManagement extends LitElement {
     const value = tagging ? this._tagSearch : this._assigneeSearch
       ?? (this._assigneeId === (task.assignedToID || '') || !selected
         ? this.keepAssignmentLabel(task) : this.userPickerLabel(selected));
-    alert("renderUserPicker value: " + value + " tagging: " + tagging + " _assigneeSearch: " + this._assigneeSearch);
     const users = this._workfrontUsers.filter((user) => (tagging
       ? !this._mentionedUsers.some((item) => item.ID === user.ID)
       : user.ID !== task.assignedToID));
-    alert("renderUserPicker users: " + users.map(u => u.ID).join(", ") + " tagging: " + tagging);
     return html`
       <label class="comment-user-field">
         ${label}
