@@ -1231,6 +1231,7 @@ class RefDemoTaskManagement extends LitElement {
               <div class="progress-fill ${pct >= 100 ? 'complete' : ''}" style="width:${pct}%"></div>
             </div>
             <span class="progress-label">${taskProgressLabel(task)}</span>
+          </div>
         </div>
         ${commentsOpen ? this.renderComments(task) : nothing}
       </li>`;
