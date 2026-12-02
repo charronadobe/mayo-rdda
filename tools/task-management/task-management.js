@@ -1304,6 +1304,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderComments(task) {
+    alert("renderComments");
     const thread = this._comments[task.id] || { state: 'loading', items: [] };
     const draft = this._commentDraft || '';
     const canPost = !!draft.trim() && draft.trim().length <= COMMENT_MAX_LENGTH
