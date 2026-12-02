@@ -212,7 +212,7 @@
   flex-direction: column; /* AJC wrap lines */
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 0px; /* AJC changed from 8px */
 }
 
 .task-name {
