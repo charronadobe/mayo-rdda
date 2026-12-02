@@ -1178,7 +1178,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTask(task) {
-    alert("renderTask called for task: " + JSON.stringify(task));
     const busy = this._busyTaskId === task.id;
     const project = task.project?.name;
     const taskUrl = task.taskUiUrl || task.URL;
@@ -1305,7 +1304,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderComments(task) {
-    alert("renderComments");
     const thread = this._comments[task.id] || { state: 'loading', items: [] };
     const draft = this._commentDraft || '';
     const canPost = !!draft.trim() && draft.trim().length <= COMMENT_MAX_LENGTH
@@ -1383,6 +1381,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTasks() {
+    alert("renderTasks()");
     switch (this._tasksState) {
       case 'loading':
         return html`
@@ -1465,6 +1464,7 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   render() {
+    alert("render()");
     if (this._allowed === undefined) return nothing; // gate not resolved yet
     if (!this._allowed) return this.renderNoAccess();
 
