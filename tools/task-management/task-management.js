@@ -1381,7 +1381,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderTasks() {
-    alert("renderTasks()");
     switch (this._tasksState) {
       case 'loading':
         return html`
@@ -1464,7 +1463,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   render() {
-    alert("render()");
     if (this._allowed === undefined) return nothing; // gate not resolved yet
     if (!this._allowed) return this.renderNoAccess();
 
