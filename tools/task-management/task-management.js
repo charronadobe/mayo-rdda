@@ -909,7 +909,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   async runTaskAction(task, action) {
-    alert("runTaskAction");
     if (this._commentPosting) return;
     this._busyTaskId = task.id;
     this._tasksError = undefined;
@@ -937,7 +936,6 @@ class RefDemoTaskManagement extends LitElement {
           this._message = err.message || 'Review request failed. Please try again.';
         }
       } else {
-        alert("runTaskAction else");
       // AJC END - Add if block for REV (Review) action
         await updateWorkfrontTask(cfg.actionUrl, task, action, this.token);
         // "Work On It" (acceptWork) only accepts the work; follow it with a status
@@ -1305,7 +1303,6 @@ class RefDemoTaskManagement extends LitElement {
   }
 
   renderComments(task) {
-    alert('renderComments called');
     const thread = this._comments[task.id] || { state: 'loading', items: [] };
     const draft = this._commentDraft || '';
     const canPost = !!draft.trim() && draft.trim().length <= COMMENT_MAX_LENGTH
