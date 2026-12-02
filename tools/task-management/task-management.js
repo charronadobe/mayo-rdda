@@ -1198,6 +1198,7 @@ class RefDemoTaskManagement extends LitElement {
           ${taskUrl
     ? html`<a class="task-name-link" href=${taskUrl} target="_blank" rel="noopener noreferrer" title=${task.name}><span class="task-name">${task.name}</span></a>`
     : html`<p class="task-name" title=${task.name}>${task.name}</p>`}
+        </div>
           <div class="task-actions">
             ${busy
     ? html`<div class="spinner" aria-hidden="true"></div>`
@@ -1219,7 +1220,6 @@ class RefDemoTaskManagement extends LitElement {
               aria-expanded=${commentsOpen ? 'true' : 'false'}
               @click=${() => this.toggleComments(task)}>${ACTION_ICONS.comment()}</button>
           </div>
-        </div>
         <div class="task-sub">
           ${projectContent}
           <span class="task-status status-${statusClass}">${task.statusLabel || task.status || '—'}</span>
