@@ -209,6 +209,7 @@
 
 .task-head {
   display: flex;
+  flex-direction: column; /* AJC wrap lines */
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
@@ -253,7 +254,8 @@
 }
 
 .task-project-link {
-  color: inherit;
+  color: var(--spectrum-global-color-gray-600, #808080); /* AJC changed from inherit from task-sub */
+  font-size: 11px; /* AJC added from task-sub */
   text-decoration: none;
 }
 
