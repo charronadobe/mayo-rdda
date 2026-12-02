@@ -629,9 +629,9 @@ const TASK_ACTIONS = [
 // Statuses from which each action is still available. Anything else → disabled.
 // AJC BEGIN - Add ACTION_ENABLED_FROM for REV (Review) status
 const ACTION_ENABLED_FROM = {
-  INP: ['NEW'], // can only Start a NEW task
-  CPL: ['INP'], // can Complete while new or in progress
-  REJ: ['INP'], // can Reject while new or in progress
+  INP: ['NEW', 'REV'], // can only Start a NEW task
+  CPL: ['INP', 'REV'], // can Complete while new or in progress
+  REJ: ['INP', 'REV'], // can Reject while new or in progress
   REV: ['INP'], // can Review while in progress
   };
 // AJC END - Add ACTION_ENABLED_FROM for REV (Review) status

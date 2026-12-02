@@ -301,6 +301,11 @@
   color: #d7373f;
 }
 
+.task-status.status-rev {
+  background: #690207;
+  color: #f2e3e3;
+}
+
 /* Progress + due footer */
 .task-foot {
   display: flex;
