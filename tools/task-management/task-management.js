@@ -1468,7 +1468,7 @@ class RefDemoTaskManagement extends LitElement {
     return html`
       <div class="tabs" role="tablist">
         ${this.renderTab('tasks', 'Tasks')}
-        ${this.renderTab('service', 'Request Approval')}
+        <!--${this.renderTab('service', 'Request Approval')}-->
       </div>
       <div class="tab-panel" role="tabpanel">
         ${this._tab === 'service' ? this.renderService() : this.renderTasks()}
