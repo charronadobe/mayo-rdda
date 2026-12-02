@@ -1242,6 +1242,7 @@ class RefDemoTaskManagement extends LitElement {
     const label = `${user.name || user.ID}${user.emailAddr ? ` (${user.emailAddr})` : ''}`;
     const duplicate = this._workfrontUsers.some((item) => item.ID !== user.ID
       && item.name === user.name && item.emailAddr === user.emailAddr);
+    alert("userPickerLabel label: " + label + " duplicate: " + duplicate);
     return duplicate ? `${label} [${user.ID}]` : label;
   }
 
@@ -1267,9 +1268,11 @@ class RefDemoTaskManagement extends LitElement {
     const value = tagging ? this._tagSearch : this._assigneeSearch
       ?? (this._assigneeId === (task.assignedToID || '') || !selected
         ? this.keepAssignmentLabel(task) : this.userPickerLabel(selected));
+    alert("renderUserPicker value: " + value + " tagging: " + tagging + " _assigneeSearch: " + this._assigneeSearch);
     const users = this._workfrontUsers.filter((user) => (tagging
       ? !this._mentionedUsers.some((item) => item.ID === user.ID)
       : user.ID !== task.assignedToID));
+    alert("renderUserPicker users: " + users.map(u => u.ID).join(", ") + " tagging: " + tagging);
     return html`
       <label class="comment-user-field">
         ${label}
@@ -1278,23 +1281,23 @@ class RefDemoTaskManagement extends LitElement {
           .value=${value}
           ?disabled=${this._usersState !== 'loaded' || this._commentPosting}
           @input=${(e) => {
-    const query = e.target.value;
-    const user = users.find((item) => this.userPickerLabel(item) === query);
-    if (tagging) {
-      this._tagSearch = query;
-      if (user) {
-        this.addMention(user.ID);
-        this._tagSearch = '';
-        e.target.value = '';
-      }
-    } else {
-      this._assigneeSearch = query;
-      if (user) this._assigneeId = user.ID;
-      else if (query === this.keepAssignmentLabel(task)) {
-        this._assigneeId = task.assignedToID || '';
-      }
-    }
-  }}
+            const query = e.target.value;
+            const user = users.find((item) => this.userPickerLabel(item) === query);
+            if (tagging) {
+              this._tagSearch = query;
+              if (user) {
+                this.addMention(user.ID);
+                this._tagSearch = '';
+                e.target.value = '';
+              }
+            } else {
+              this._assigneeSearch = query;
+              if (user) this._assigneeId = user.ID;
+              else if (query === this.keepAssignmentLabel(task)) {
+                this._assigneeId = task.assignedToID || '';
+              }
+            }
+          }}
           @keydown=${(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
         <datalist id=${listId}>
           ${tagging ? nothing : html`<option value=${this.keepAssignmentLabel(task)}></option>`}
