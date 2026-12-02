@@ -428,6 +428,7 @@ function resolveOrgRepo(context) {
 
 function buildAemPageUrl(org, repo, path) {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  alert("Here is the input path: " + path + " and the normalized path: " + normalizedPath);
   return `https://main--${repo}--${org}.aem.page${normalizedPath}`;
 }
 
