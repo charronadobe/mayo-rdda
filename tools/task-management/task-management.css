@@ -208,7 +208,6 @@
 }
 
 .task-head {
-  width: 50%; /* AJC shrink to fit content */
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -223,6 +222,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  max-width: 50%; /* ensure it doesn't exceed 50% of the container */
   min-width: 0;
 }
 
