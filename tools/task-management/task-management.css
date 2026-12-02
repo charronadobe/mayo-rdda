@@ -208,6 +208,7 @@
 }
 
 .task-head {
+  width: 50%; /* AJC shrink to fit content */
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
